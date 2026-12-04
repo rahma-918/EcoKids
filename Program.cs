@@ -6,6 +6,10 @@ builder.Services.AddControllersWithViews();
 // Enregistrement des services personnalisés (Injection de dépendances)
 builder.Services.AddSingleton<EcoKids.Services.ITriService, EcoKids.Services.TriService>();
 builder.Services.AddSingleton<EcoKids.Services.IQuizService, EcoKids.Services.QuizService>();
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddDistributedMemoryCache();
+builder.Services.AddSession();
+builder.Services.AddScoped<EcoKids.Services.IJoueurService, EcoKids.Services.JoueurService>();
 
 var app = builder.Build();
 
@@ -19,7 +23,7 @@ if (!app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseRouting();
-
+app.UseSession();
 app.UseAuthorization();
 
 app.MapStaticAssets();
