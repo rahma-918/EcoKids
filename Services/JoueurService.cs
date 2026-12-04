@@ -7,6 +7,7 @@ public interface IJoueurService
 {
     Joueur Obtenir();
     void AjouterPoints(int points);
+    void MettreAJourProfil(string nom, int age, string avatar);
     void Reinitialiser();
 }
 
@@ -56,6 +57,15 @@ public class JoueurService : IJoueurService
         if (points <= 0) return;
         var joueur = Obtenir();
         joueur.Points += points;
+        _db.SaveChanges();
+    }
+    public void MettreAJourProfil(string nom, int age, string avatar)
+    {
+        var joueur = Obtenir();
+        joueur.Nom = nom;
+        joueur.Age = age;
+        joueur.Avatar = avatar;
+        joueur.ProfilCree = true;
         _db.SaveChanges();
     }
 
