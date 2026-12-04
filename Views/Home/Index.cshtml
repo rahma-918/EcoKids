@@ -1,8 +1,60 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@inject EcoKids.Services.IJoueurService JoueurService
+@inject EcoKids.Services.IBadgeService BadgeService
+
+@{
+    ViewData["Title"] = "Accueil";
+    var joueur = JoueurService.Obtenir();
+    var badges = BadgeService.ObtenirBadges();
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<section class="ek-hero">
+    <div>
+        <h1>Salut, @joueur.Nom ! 👋</h1>
+        <p>Prêt à protéger la planète aujourd'hui ?</p>
+    </div>
+    <div class="ek-hero-mascot" aria-hidden="true">🐢</div>
+</section>
+
+<section class="ek-goal">
+    <h3>🎯 Objectif du niveau @joueur.Niveau</h3>
+    <div class="progress" role="progressbar" aria-valuenow="@joueur.PointsDansNiveau" aria-valuemin="0" aria-valuemax="100">
+        <div class="progress-bar" style="width: @joueur.PointsDansNiveau%"></div>
+    </div>
+    <small>@joueur.PointsDansNiveau / 100 points, encore @(100 - joueur.PointsDansNiveau) pour le niveau @(joueur.Niveau + 1) !</small>
+</section>
+
+<h2 class="ek-section">Que veux-tu faire ?</h2>
+<div class="ek-tiles">
+    <a class="ek-tile tile-tri" asp-controller="Tri" asp-action="Index">
+        <span class="ico">♻️</span>Trier<small>les déchets</small>
+    </a>
+    <a class="ek-tile tile-quiz" asp-controller="Quiz" asp-action="Index">
+        <span class="ico">🧠</span>Quiz<small>teste-toi</small>
+    </a>
+    <a class="ek-tile tile-missions" asp-controller="Missions" asp-action="Index">
+        <span class="ico">🎯</span>Missions<small>gagne des étoiles</small>
+    </a>
+    <a class="ek-tile tile-suivi" asp-controller="Suivi" asp-action="Index">
+        <span class="ico">🏅</span>Mes badges<small>ta progression</small>
+    </a>
+</div>
+
+<h2 class="ek-section">
+    Mes badges
+    <a asp-controller="Suivi" asp-action="Index">Tout voir</a>
+</h2>
+<div class="ek-badges">
+    @foreach (var b in badges.Take(4))
+    {
+        <div class="ek-badge @(b.EstDebloque ? "" : "locked")">
+            <div class="ek-badge-emoji">@(b.EstDebloque ? b.Badge.Emoji : "🔒")</div>
+            <strong>@b.Badge.Nom</strong>
+        </div>
+    }
+</div>
+
+<h2 class="ek-section">Le conseil du jour</h2>
+<div class="ek-tip">
+    <span class="ico">💧</span>
+    <p class="mb-0 fw-bold">Ferme le robinet pendant que tu te brosses les dents : tu économises plusieurs litres d'eau !</p>
 </div>

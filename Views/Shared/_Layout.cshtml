@@ -1,63 +1,40 @@
-﻿<!DOCTYPE html>
+﻿@{
+    var ctrl = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    string Active(string c) => ctrl.Equals(c, StringComparison.OrdinalIgnoreCase) ? "active" : "";
+}
+<!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - EcoKids</title>
     <script type="importmap"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/ecokids.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/EcoKids.styles.css" asp-append-version="true" />
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">EcoKids</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-controller="Tri" asp-action="Index">Trier les déchets</a>
-                       </li>
-                       <li class="nav-item">
-                            <a class="nav-link text-dark" asp-controller="Quiz" asp-action="Index">🧠 Quiz</a>
-                       </li>
-                       <li class="nav-item">
-                            <a class="nav-link text-dark" asp-controller="Missions" asp-action="Index">🎯 Missions</a>
-                       </li>
-                       <li class="nav-item">
-                            <a class="nav-link text-dark" asp-controller="Suivi" asp-action="Index">📊 Mon suivi</a>
-                       </li>
-                       <li class="nav-item ms-auto d-flex align-items-center">
-                            <partial name="_JoueurBarre" />
-                       </li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
+    <header class="ek-topbar">
+        <a class="ek-logo" asp-controller="Home" asp-action="Index">🌍 EcoKids</a>
+        <partial name="_JoueurBarre" />
     </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - EcoKids - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-        </div>
-    </footer>
+    <main role="main" class="ek-main">
+        @RenderBody()
+    </main>
+
+    <nav class="ek-tabbar" aria-label="Navigation principale">
+        <a class="ek-tab @Active("Home")" asp-controller="Home" asp-action="Index"><span class="ek-tab-ico">🏠</span><span>Accueil</span></a>
+        <a class="ek-tab @Active("Tri")" asp-controller="Tri" asp-action="Index"><span class="ek-tab-ico">♻️</span><span>Trier</span></a>
+        <a class="ek-tab @Active("Quiz")" asp-controller="Quiz" asp-action="Index"><span class="ek-tab-ico">🧠</span><span>Quiz</span></a>
+        <a class="ek-tab @Active("Missions")" asp-controller="Missions" asp-action="Index"><span class="ek-tab-ico">🎯</span><span>Missions</span></a>
+        <a class="ek-tab @Active("Suivi")" asp-controller="Suivi" asp-action="Index"><span class="ek-tab-ico">📊</span><span>Suivi</span></a>
+    </nav>
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
