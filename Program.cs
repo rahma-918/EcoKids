@@ -10,6 +10,7 @@ builder.Services.AddHttpContextAccessor();
 builder.Services.AddDistributedMemoryCache();
 builder.Services.AddSession();
 builder.Services.AddScoped<EcoKids.Services.IJoueurService, EcoKids.Services.JoueurService>();
+builder.Services.AddScoped<EcoKids.Services.IMissionService, EcoKids.Services.MissionService>();
 
 var app = builder.Build();
 

@@ -8,11 +8,13 @@ public class TriController : Controller
 {
     private readonly ITriService _triService;
     private readonly IJoueurService _joueurService;
+    private readonly IMissionService _missionService;
 
-    public TriController(ITriService triService, IJoueurService joueurService)
+    public TriController(ITriService triService, IJoueurService joueurService, IMissionService missionService)
     {
         _triService = triService;
         _joueurService = joueurService;
+        _missionService = missionService;
     }
 
     public IActionResult Index() => View(_triService.ProchainDechet());
@@ -22,6 +24,10 @@ public class TriController : Controller
     {
         var resultat = _triService.Trier(dechetId, choix);
         _joueurService.AjouterPoints(resultat.PointsGagnes);
+
+        if (resultat.EstCorrect)
+            ViewBag.MissionsAccomplies = _missionService.EnregistrerEvenement(TypeEvenement.TriReussi);
+
         return View("Resultat", resultat);
     }
 }

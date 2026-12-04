@@ -6,6 +6,7 @@
 }
 
 <div class="ek-card">
+    <partial name="_MissionsAccomplies" />
     <div class="ek-result @(Model.EstCorrect ? "ok" : "bad")">
         <div class="ek-result-icon">@(Model.EstCorrect ? "🎉" : "😅")</div>
         <h2>@Model.Message</h2>
