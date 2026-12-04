@@ -2,6 +2,7 @@
 @{
     var joueur = JoueurService.Obtenir();
 }
-<span class="ek-player" title="Encore @(100 - joueur.PointsDansNiveau) points pour le niveau suivant">
-    ⭐ @joueur.Points pts · Niveau @joueur.Niveau
-</span>
+<a class="ek-player" asp-controller="Profil" asp-action="Index"
+   title="Modifier mon profil · encore @(100 - joueur.PointsDansNiveau) points pour le niveau suivant">
+    @joueur.Avatar @joueur.Nom · ⭐ @joueur.Points pts · Niv. @joueur.Niveau
+</a>

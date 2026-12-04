@@ -595,3 +595,52 @@ h1, h2, h3, h4, h5, .ek-title {
         padding: .2rem .6rem;
     }
 }
+
+/* Profil */
+a.ek-player {
+    text-decoration: none;
+    display: inline-block;
+}
+
+    a.ek-player:hover {
+        background: #fff3c4;
+        color: #5d4037;
+    }
+
+.ek-avatars {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .8rem;
+    margin-top: .5rem;
+}
+
+.ek-avatar-choice {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 4.5rem;
+    height: 4.5rem;
+    font-size: 2.6rem;
+    background: #f5f9f5;
+    border: 3px solid #c8e6c9;
+    border-radius: 1.25rem;
+    cursor: pointer;
+    transition: transform .15s ease, border-color .15s ease, background .15s ease;
+}
+
+    .ek-avatar-choice:hover {
+        transform: translateY(-4px) scale(1.08);
+        border-color: #66bb6a;
+    }
+
+.ek-radio:checked + .ek-avatar-choice {
+    background: #c8e6c9;
+    border-color: #2e7d32;
+    transform: scale(1.12);
+}
+
+.ek-radio:focus-visible + .ek-avatar-choice {
+    outline: 4px solid #212529;
+    outline-offset: 2px;
+}

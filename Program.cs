@@ -36,8 +36,17 @@ app.UseRouting();
 app.UseSession();
 app.Use(async (ctx, next) =>
 {
-    if (!Path.HasExtension(ctx.Request.Path.Value))   // ignore les fichiers css/js/images
-        ctx.RequestServices.GetRequiredService<EcoKids.Services.IJoueurService>().Obtenir();
+    if (!Path.HasExtension(ctx.Request.Path.Value))   // ignore css/js/images
+    {
+        var joueur = ctx.RequestServices.GetRequiredService<EcoKids.Services.IJoueurService>().Obtenir();
+
+        if (!joueur.ProfilCree &&
+            !ctx.Request.Path.StartsWithSegments("/Profil", StringComparison.OrdinalIgnoreCase))
+        {
+            ctx.Response.Redirect("/Profil");
+            return;
+        }
+    }
     await next();
 });
 app.UseAuthorization();
