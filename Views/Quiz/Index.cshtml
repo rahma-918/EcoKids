@@ -42,6 +42,19 @@
             cursor: pointer;
             transition: all 0.2s ease;
         }
+        .choice-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 1.8rem;
+            height: 1.8rem;
+            margin-right: .7rem;
+            border-radius: .5rem;
+            background: #ec407a;
+            color: #fff;
+            font-weight: 800;
+            font-size: 1rem;
+        }
 
             .custom-radio-label:hover {
                 background-color: #dcedc8;
@@ -95,10 +108,8 @@
                         <input class="custom-radio-input" type="radio"
                                name="reponses[@(q.Id)]" id="@idUnique" value="@i" required />
                         <label class="custom-radio-label" for="@idUnique">
-                            @if(i == 0) { <span>🅰️</span> }
-                                else if(i == 1) { <span>🅱️</span> }
-                                else { <span>🇨</span> }
-                            @q.Choix[i]
+                               <span class="choice-badge">@((char)('A' + i))</span>
+                               @q.Choix[i]
                         </label>
                     </div>
                     }
