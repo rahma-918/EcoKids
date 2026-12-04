@@ -1,8 +1,3 @@
-body {
-    background: linear-gradient(180deg, #e6f7e9 0%, #ffffff 65%);
-    min-height: 100vh;
-}
-
 /* Carte principale */
 .ek-card {
     background: #fff;
@@ -205,4 +200,398 @@ body {
     font-weight: 700;
     color: #5d4037;
     white-space: nowrap;
+}
+
+/* Missions */
+.ek-mission {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: #f5f9f5;
+    border: 2px solid #c8e6c9;
+    border-radius: 1.25rem;
+    padding: 1rem 1.2rem;
+    margin-bottom: 1rem;
+}
+
+    .ek-mission.done {
+        background: #e8f5e9;
+        border-color: #43a047;
+    }
+
+.ek-mission-emoji {
+    font-size: 2.5rem;
+}
+
+.ek-mission-toast {
+    background: #fff8e1;
+    border: 3px solid #ffc107;
+    border-radius: 1.25rem;
+    padding: .8rem 1.2rem;
+    margin-bottom: 1rem;
+    animation: pop .5s ease;
+}
+/* Suivi */
+.ek-level {
+    background: #fff8e1;
+    border: 2px solid #ffc107;
+    border-radius: 1.25rem;
+    padding: 1rem 1.2rem;
+    margin: 1rem 0;
+}
+
+.ek-level-number {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #5d4037;
+    margin-bottom: .5rem;
+}
+
+.ek-stats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.ek-stat {
+    flex: 0 0 130px;
+    background: #f5f9f5;
+    border: 2px solid #c8e6c9;
+    border-radius: 1.25rem;
+    padding: .8rem .5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+    .ek-stat span {
+        font-size: 1.8rem;
+    }
+
+    .ek-stat strong {
+        font-size: 1.6rem;
+        color: #2e7d32;
+    }
+
+.ek-badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.ek-badge {
+    flex: 0 0 160px;
+    background: #fff8e1;
+    border: 3px solid #ffc107;
+    border-radius: 1.25rem;
+    padding: 1rem .6rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .2rem;
+}
+
+.ek-badge-emoji {
+    font-size: 2.8rem;
+}
+
+.ek-badge small {
+    color: #6c757d;
+}
+
+.ek-badge.locked {
+    background: #f1f1f1;
+    border-color: #ced4da;
+    border-style: dashed;
+    opacity: .75;
+}
+/* ===== Thème général ===== */
+:root {
+    --ek-green: #2e7d32;
+    --ek-green-light: #e8f5e9;
+    --ek-ink: #26342b;
+    --ek-radius: 1.5rem;
+    --ek-shadow: 0 10px 30px rgba(46, 125, 50, .14);
+}
+
+body {
+    font-family: 'Nunito', system-ui, sans-serif;
+    color: var(--ek-ink);
+    margin-bottom: 0;
+    padding-bottom: 6.5rem; /* place pour la barre du bas */
+    min-height: 100vh;
+    background: radial-gradient(circle at 10% 0%, #fff9c4 0, transparent 35%), radial-gradient(circle at 100% 20%, #c8e6c9 0, transparent 40%), linear-gradient(180deg, #e6f7e9 0%, #ffffff 70%);
+    background-attachment: fixed;
+}
+
+h1, h2, h3, h4, h5, .ek-title {
+    font-family: 'Baloo 2', 'Nunito', sans-serif;
+}
+
+.ek-main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.ek-card {
+    box-shadow: var(--ek-shadow);
+}
+
+/* ===== Barre du haut ===== */
+.ek-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: .7rem 1.2rem;
+    background: linear-gradient(135deg, #43a047, #2e7d32);
+    border-radius: 0 0 1.75rem 1.75rem;
+    box-shadow: 0 6px 20px rgba(46, 125, 50, .3);
+}
+
+.ek-logo {
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 800;
+    font-size: 1.7rem;
+    color: #fff;
+    text-decoration: none;
+}
+
+    .ek-logo:hover {
+        color: #fff;
+    }
+
+/* ===== Barre d'onglets flottante ===== */
+.ek-tabbar {
+    position: fixed;
+    bottom: .8rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(560px, calc(100% - 1.5rem));
+    display: flex;
+    justify-content: space-around;
+    gap: .2rem;
+    background: #fff;
+    border-radius: 2rem;
+    padding: .4rem;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, .2);
+    z-index: 20;
+}
+
+.ek-tab {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .1rem;
+    padding: .4rem .2rem;
+    border-radius: 1.4rem;
+    color: #6c757d;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: .75rem;
+    transition: background .15s ease, color .15s ease;
+}
+
+.ek-tab-ico {
+    font-size: 1.5rem;
+    line-height: 1;
+    transition: transform .15s ease;
+}
+
+.ek-tab:hover {
+    color: var(--ek-green);
+}
+
+.ek-tab.active {
+    background: var(--ek-green-light);
+    color: var(--ek-green);
+}
+
+    .ek-tab.active .ek-tab-ico {
+        transform: translateY(-3px) scale(1.15);
+    }
+
+/* ===== Accueil ===== */
+.ek-hero {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: linear-gradient(135deg, #a5d6a7, #66bb6a);
+    border-radius: var(--ek-radius);
+    padding: 1.5rem;
+    color: #12361a;
+    box-shadow: var(--ek-shadow);
+    margin: 1.2rem 0;
+}
+
+    .ek-hero h1 {
+        font-size: 1.9rem;
+        font-weight: 800;
+        margin: 0 0 .3rem;
+    }
+
+    .ek-hero p {
+        margin: 0;
+        font-weight: 700;
+    }
+
+.ek-hero-mascot {
+    font-size: 5.5rem;
+    line-height: 1;
+    animation: float 3s ease-in-out infinite;
+}
+
+.ek-goal {
+    background: linear-gradient(135deg, #ffe082, #ffca28);
+    border-radius: var(--ek-radius);
+    padding: 1.1rem 1.4rem;
+    box-shadow: var(--ek-shadow);
+    color: #4e342e;
+}
+
+    .ek-goal h3 {
+        font-size: 1.3rem;
+        margin: 0 0 .5rem;
+        font-weight: 800;
+    }
+
+    .ek-goal .progress {
+        height: 1rem;
+        border-radius: 1rem;
+        background: rgba(255,255,255,.6);
+    }
+
+    .ek-goal .progress-bar {
+        background: #2e7d32;
+        border-radius: 1rem;
+    }
+
+.ek-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-weight: 800;
+    font-size: 1.4rem;
+    margin: 1.6rem 0 .6rem;
+}
+
+    .ek-section a {
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--ek-green);
+    }
+
+.ek-tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+}
+
+.ek-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .2rem;
+    padding: 1.3rem .6rem;
+    border-radius: var(--ek-radius);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 1.2rem;
+    box-shadow: 0 6px 0 rgba(0, 0, 0, .18);
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+
+    .ek-tile:hover {
+        color: #fff;
+        transform: translateY(-5px);
+        box-shadow: 0 11px 0 rgba(0, 0, 0, .14);
+    }
+
+    .ek-tile:active {
+        transform: translateY(2px);
+        box-shadow: 0 2px 0 rgba(0, 0, 0, .2);
+    }
+
+    .ek-tile .ico {
+        font-size: 3.2rem;
+        line-height: 1.1;
+    }
+
+    .ek-tile small {
+        font-weight: 600;
+        opacity: .92;
+    }
+
+.tile-tri {
+    background: linear-gradient(135deg, #ffb300, #fb8c00);
+}
+
+.tile-quiz {
+    background: linear-gradient(135deg, #42a5f5, #1e88e5);
+}
+
+.tile-missions {
+    background: linear-gradient(135deg, #ab47bc, #8e24aa);
+}
+
+.tile-suivi {
+    background: linear-gradient(135deg, #26a69a, #00897b);
+}
+
+.ek-tip {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: #fff;
+    border: 3px dashed #81c784;
+    border-radius: var(--ek-radius);
+    padding: 1rem 1.3rem;
+}
+
+    .ek-tip .ico {
+        font-size: 2.6rem;
+    }
+
+/* ===== Boutons et animations ===== */
+.btn-success.rounded-pill {
+    background: #43a047;
+    border: 0;
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 800;
+    box-shadow: 0 5px 0 #1b5e20;
+}
+
+    .btn-success.rounded-pill:active {
+        transform: translateY(4px);
+        box-shadow: 0 1px 0 #1b5e20;
+    }
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@media (max-width: 480px) {
+    .ek-hero {
+        flex-direction: column-reverse;
+        text-align: center;
+    }
+
+    .ek-player {
+        font-size: .85rem;
+        padding: .2rem .6rem;
+    }
 }

@@ -7,13 +7,14 @@ namespace EcoKids.Controllers;
 public class TriController : Controller
 {
     private readonly ITriService _triService;
-    private readonly IJoueurService _joueurService; // On ajoute le service de Rahma
+    private readonly IJoueurService _joueurService;
+    private readonly IMissionService _missionService;
 
-    // On injecte les deux services
-    public TriController(ITriService triService, IJoueurService joueurService)
+    public TriController(ITriService triService, IJoueurService joueurService, IMissionService missionService)
     {
         _triService = triService;
         _joueurService = joueurService;
+        _missionService = missionService;
     }
 
     public IActionResult Index() => View(_triService.ProchainDechet());
@@ -23,10 +24,10 @@ public class TriController : Controller
     {
         var resultat = _triService.Trier(dechetId, choix);
 
-        // On envoie les points au service de Rahma si c'est correct
         if (resultat.EstCorrect)
         {
             _joueurService.AjouterPoints(resultat.PointsGagnes);
+            ViewBag.MissionsAccomplies = _missionService.EnregistrerEvenement(TypeEvenement.TriReussi);
         }
 
         return View("Resultat", resultat);

@@ -1,0 +1,29 @@
+@model List<EcoKids.Models.MissionAvecProgression>
+
+@{
+    ViewData["Title"] = "Missions";
+    var faites = Model.Count(m => m.EstAccomplie);
+}
+
+<div class="ek-card">
+    <h2 class="ek-title">Mes missions 🎯</h2>
+    <p class="ek-subtitle">@faites / @Model.Count missions accomplies</p>
+
+    <div class="text-start">
+        @foreach (var m in Model)
+        {
+            <div class="ek-mission @(m.EstAccomplie ? "done" : "")">
+                <div class="ek-mission-emoji">@(m.EstAccomplie ? "✅" : m.Mission.Emoji)</div>
+                <div class="flex-grow-1">
+                    <h5 class="mb-1">@m.Mission.Titre</h5>
+                    <p class="mb-2 text-muted">@m.Mission.Description</p>
+                    <div class="progress" role="progressbar" aria-valuenow="@m.Pourcentage" aria-valuemin="0" aria-valuemax="100">
+                        <div class="progress-bar bg-success" style="width: @m.Pourcentage%"></div>
+                    </div>
+                    <small>@m.Valeur / @m.Mission.Objectif</small>
+                </div>
+                <span class="ek-points">+@m.Mission.RecompensePoints ⭐</span>
+            </div>
+        }
+    </div>
+</div>

@@ -3,20 +3,24 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
-// Enregistrement des services personnalisés (Injection de dépendances)
+// Enregistrement des services personnalisés
 builder.Services.AddSingleton<EcoKids.Services.ITriService, EcoKids.Services.TriService>();
 builder.Services.AddSingleton<EcoKids.Services.IQuizService, EcoKids.Services.QuizService>();
 builder.Services.AddScoped<EcoKids.Services.IJoueurService, EcoKids.Services.JoueurService>();
 
-// AJOUT ICI : Le service pour les conseils écologiques
+// VOTRE SERVICE
 builder.Services.AddSingleton<EcoKids.Services.IConseilService, EcoKids.Services.ConseilService>();
 
-// Configuration des sessions
+// LES SERVICES DE RAHMA
+builder.Services.AddScoped<EcoKids.Services.IMissionService, EcoKids.Services.MissionService>();
+builder.Services.AddScoped<EcoKids.Services.IBadgeService, EcoKids.Services.BadgeService>();
+
+// Configuration des sessions (CRUCIAL)
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddDistributedMemoryCache();
-builder.Services.AddSession(); // Une seule fois !
+builder.Services.AddSession();
 
-// On construit l'application (UNE SEULE FOIS)
+// On construit l'application
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -27,10 +31,10 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-app.UseStaticFiles(); // Nécessaire pour charger le CSS et les images
+app.UseStaticFiles();
 app.UseRouting();
 
-app.UseSession(); // Une seule fois, après UseRouting
+app.UseSession();
 app.UseAuthorization();
 
 app.MapControllerRoute(

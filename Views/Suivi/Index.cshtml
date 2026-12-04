@@ -1,0 +1,59 @@
+@using EcoKids.Models
+@model SuiviViewModel
+
+@{
+    ViewData["Title"] = "Mon suivi";
+    var missionsFaites = Model.Missions.Count(m => m.EstAccomplie);
+    var badgesDebloques = Model.Badges.Count(b => b.EstDebloque);
+}
+
+<div class="ek-card">
+    <h2 class="ek-title">Mon suivi 📊</h2>
+    <p class="ek-subtitle">Bravo @Model.Joueur.Nom, continue comme ça !</p>
+
+    <div class="ek-level">
+        <div class="ek-level-number">Niveau @Model.Joueur.Niveau</div>
+        <div class="progress" role="progressbar" aria-valuenow="@Model.Joueur.PointsDansNiveau" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-bar bg-warning" style="width: @Model.Joueur.PointsDansNiveau%"></div>
+        </div>
+        <small>@Model.Joueur.PointsDansNiveau / 100 points vers le niveau @(Model.Joueur.Niveau + 1)</small>
+    </div>
+
+    <div class="ek-stats">
+        <div class="ek-stat"><span>⭐</span><strong>@Model.Joueur.Points</strong>points</div>
+        <div class="ek-stat"><span>♻️</span><strong>@Model.Total(TypeEvenement.TriReussi)</strong>déchets triés</div>
+        <div class="ek-stat"><span>🧠</span><strong>@Model.Total(TypeEvenement.QuizTermine)</strong>quiz terminés</div>
+        <div class="ek-stat"><span>🎯</span><strong>@missionsFaites</strong>missions</div>
+    </div>
+
+    <h4 class="mt-4">Mes badges (@badgesDebloques / @Model.Badges.Count) 🏅</h4>
+    <div class="ek-badges">
+        @foreach (var b in Model.Badges)
+        {
+            <div class="ek-badge @(b.EstDebloque ? "" : "locked")">
+                <div class="ek-badge-emoji">@(b.EstDebloque ? b.Badge.Emoji : "🔒")</div>
+                <strong>@b.Badge.Nom</strong>
+                <small>@b.Badge.Description</small>
+            </div>
+        }
+    </div>
+
+    <h4 class="mt-4">Missions accomplies ✅</h4>
+    <div class="text-start">
+        @if (missionsFaites == 0)
+        {
+            <p class="text-muted text-center">Aucune mission accomplie pour l'instant. <a asp-controller="Missions" asp-action="Index">Voir les missions</a></p>
+        }
+        @foreach (var m in Model.Missions.Where(m => m.EstAccomplie))
+        {
+            <div class="ek-mission done">
+                <div class="ek-mission-emoji">@m.Mission.Emoji</div>
+                <div class="flex-grow-1">
+                    <h5 class="mb-0">@m.Mission.Titre</h5>
+                    <small class="text-muted">@m.Mission.Description</small>
+                </div>
+                <span class="ek-points">+@m.Mission.RecompensePoints ⭐</span>
+            </div>
+        }
+    </div>
+</div>

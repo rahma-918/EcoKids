@@ -1,3 +1,4 @@
+using EcoKids.Models;
 using EcoKids.Services;
 using Microsoft.AspNetCore.Mvc;
 
@@ -7,13 +8,14 @@ public class QuizController : Controller
 {
     private const int NombreQuestions = 5;
     private readonly IQuizService _quizService;
-    private readonly IJoueurService _joueurService; // On ajoute le service de Rahma
+    private readonly IJoueurService _joueurService;
+    private readonly IMissionService _missionService;
 
-    // On injecte les deux services
-    public QuizController(IQuizService quizService, IJoueurService joueurService)
+    public QuizController(IQuizService quizService, IJoueurService joueurService, IMissionService missionService)
     {
         _quizService = quizService;
         _joueurService = joueurService;
+        _missionService = missionService;
     }
 
     public IActionResult Index() => View(_quizService.TirerQuestions(NombreQuestions));
@@ -23,11 +25,20 @@ public class QuizController : Controller
     {
         var resultat = _quizService.Corriger(questionIds, reponses ?? new());
 
-        // On envoie les points au service de Rahma
+        // Vos points
         if (resultat.PointsGagnes > 0)
         {
             _joueurService.AjouterPoints(resultat.PointsGagnes);
         }
+
+        // Les missions de Rahma
+        var accomplies = new List<Mission>();
+        accomplies.AddRange(_missionService.EnregistrerEvenement(TypeEvenement.QuizTermine));
+        accomplies.AddRange(_missionService.EnregistrerEvenement(TypeEvenement.BonneReponseQuiz, resultat.Score));
+        if (resultat.Score == resultat.Total)
+            accomplies.AddRange(_missionService.EnregistrerEvenement(TypeEvenement.QuizParfait));
+
+        ViewBag.MissionsAccomplies = accomplies;
 
         return View("Resultat", resultat);
     }

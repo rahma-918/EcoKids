@@ -1,0 +1,13 @@
+@{
+    var missions = ViewBag.MissionsAccomplies as List<EcoKids.Models.Mission>;
+}
+@if (missions is { Count: > 0 })
+{
+    foreach (var m in missions)
+    {
+        <div class="ek-mission-toast">
+            🎊 Mission accomplie : <strong>@m.Emoji @m.Titre</strong>
+            <span class="ek-points">+ @m.RecompensePoints points</span>
+        </div>
+    }
+}
