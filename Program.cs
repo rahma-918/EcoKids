@@ -1,3 +1,6 @@
+using EcoKids.Data;
+using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -12,7 +15,13 @@ builder.Services.AddSession();
 builder.Services.AddScoped<EcoKids.Services.IJoueurService, EcoKids.Services.JoueurService>();
 builder.Services.AddScoped<EcoKids.Services.IMissionService, EcoKids.Services.MissionService>();
 builder.Services.AddScoped<EcoKids.Services.IBadgeService, EcoKids.Services.BadgeService>();
+builder.Services.AddDbContext<EcoKidsContext>(o => o.UseSqlite("Data Source=ecokids.db"));
 var app = builder.Build();
+
+using (var scope = app.Services.CreateScope())
+{
+    scope.ServiceProvider.GetRequiredService<EcoKidsContext>().Database.Migrate();
+}
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
@@ -25,6 +34,12 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseRouting();
 app.UseSession();
+app.Use(async (ctx, next) =>
+{
+    if (!Path.HasExtension(ctx.Request.Path.Value))   // ignore les fichiers css/js/images
+        ctx.RequestServices.GetRequiredService<EcoKids.Services.IJoueurService>().Obtenir();
+    await next();
+});
 app.UseAuthorization();
 
 app.MapStaticAssets();

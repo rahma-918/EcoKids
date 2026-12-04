@@ -14,6 +14,7 @@ public class Mission
 // Ce qui est sauvegardé en session pour chaque mission
 public class ProgressionMission
 {
+    public int JoueurId { get; set; }
     public int MissionId { get; set; }
     public int Valeur { get; set; }
     public bool EstAccomplie { get; set; }
