@@ -236,3 +236,80 @@ body {
     margin-bottom: 1rem;
     animation: pop .5s ease;
 }
+/* Suivi */
+.ek-level {
+    background: #fff8e1;
+    border: 2px solid #ffc107;
+    border-radius: 1.25rem;
+    padding: 1rem 1.2rem;
+    margin: 1rem 0;
+}
+
+.ek-level-number {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #5d4037;
+    margin-bottom: .5rem;
+}
+
+.ek-stats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.ek-stat {
+    flex: 0 0 130px;
+    background: #f5f9f5;
+    border: 2px solid #c8e6c9;
+    border-radius: 1.25rem;
+    padding: .8rem .5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+    .ek-stat span {
+        font-size: 1.8rem;
+    }
+
+    .ek-stat strong {
+        font-size: 1.6rem;
+        color: #2e7d32;
+    }
+
+.ek-badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.ek-badge {
+    flex: 0 0 160px;
+    background: #fff8e1;
+    border: 3px solid #ffc107;
+    border-radius: 1.25rem;
+    padding: 1rem .6rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .2rem;
+}
+
+.ek-badge-emoji {
+    font-size: 2.8rem;
+}
+
+.ek-badge small {
+    color: #6c757d;
+}
+
+.ek-badge.locked {
+    background: #f1f1f1;
+    border-color: #ced4da;
+    border-style: dashed;
+    opacity: .75;
+}
