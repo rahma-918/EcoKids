@@ -23,10 +23,12 @@ public class TriController : Controller
     public IActionResult Trier(int dechetId, CategorieDechet choix)
     {
         var resultat = _triService.Trier(dechetId, choix);
-        _joueurService.AjouterPoints(resultat.PointsGagnes);
 
         if (resultat.EstCorrect)
+        {
+            _joueurService.AjouterPoints(resultat.PointsGagnes);
             ViewBag.MissionsAccomplies = _missionService.EnregistrerEvenement(TypeEvenement.TriReussi);
+        }
 
         return View("Resultat", resultat);
     }

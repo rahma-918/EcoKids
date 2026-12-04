@@ -24,8 +24,14 @@ public class QuizController : Controller
     public IActionResult Corriger(int[] questionIds, Dictionary<int, int> reponses)
     {
         var resultat = _quizService.Corriger(questionIds, reponses ?? new());
-        _joueurService.AjouterPoints(resultat.PointsGagnes);
 
+        // Vos points
+        if (resultat.PointsGagnes > 0)
+        {
+            _joueurService.AjouterPoints(resultat.PointsGagnes);
+        }
+
+        // Les missions de Rahma
         var accomplies = new List<Mission>();
         accomplies.AddRange(_missionService.EnregistrerEvenement(TypeEvenement.QuizTermine));
         accomplies.AddRange(_missionService.EnregistrerEvenement(TypeEvenement.BonneReponseQuiz, resultat.Score));
@@ -33,6 +39,7 @@ public class QuizController : Controller
             accomplies.AddRange(_missionService.EnregistrerEvenement(TypeEvenement.QuizParfait));
 
         ViewBag.MissionsAccomplies = accomplies;
+
         return View("Resultat", resultat);
     }
 }

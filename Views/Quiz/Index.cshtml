@@ -42,6 +42,7 @@
             cursor: pointer;
             transition: all 0.2s ease;
         }
+
         .choice-badge {
             display: inline-flex;
             align-items: center;
@@ -56,10 +57,10 @@
             font-size: 1rem;
         }
 
-            .custom-radio-label:hover {
-                background-color: #dcedc8;
-                border-color: #8bc34a;
-            }
+        .custom-radio-label:hover {
+            background-color: #dcedc8;
+            border-color: #8bc34a;
+        }
         /* Quand le bouton est sélectionné */
         .custom-radio-input:checked + .custom-radio-label {
             background-color: #4caf50;
@@ -108,8 +109,8 @@
                         <input class="custom-radio-input" type="radio"
                                name="reponses[@(q.Id)]" id="@idUnique" value="@i" required />
                         <label class="custom-radio-label" for="@idUnique">
-                               <span class="choice-badge">@((char)('A' + i))</span>
-                               @q.Choix[i]
+                            <span class="choice-badge">@((char)('A' + i))</span>
+                            @q.Choix[i]
                         </label>
                     </div>
                     }

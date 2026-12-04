@@ -9,15 +9,24 @@ builder.Services.AddControllersWithViews();
 // Enregistrement des services personnalisés (Injection de dépendances)
 builder.Services.AddSingleton<EcoKids.Services.ITriService, EcoKids.Services.TriService>();
 builder.Services.AddSingleton<EcoKids.Services.IQuizService, EcoKids.Services.QuizService>();
-builder.Services.AddHttpContextAccessor();
-builder.Services.AddDistributedMemoryCache();
-builder.Services.AddSession();
 builder.Services.AddScoped<EcoKids.Services.IJoueurService, EcoKids.Services.JoueurService>();
 builder.Services.AddScoped<EcoKids.Services.IMissionService, EcoKids.Services.MissionService>();
 builder.Services.AddScoped<EcoKids.Services.IBadgeService, EcoKids.Services.BadgeService>();
+
+// TON SERVICE AJOUTÉ ICI
+builder.Services.AddSingleton<EcoKids.Services.IConseilService, EcoKids.Services.ConseilService>();
+
+// Configuration de la base de données de Rahma
 builder.Services.AddDbContext<EcoKidsContext>(o => o.UseSqlite("Data Source=ecokids.db"));
+
+// Configuration des sessions
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddDistributedMemoryCache();
+builder.Services.AddSession();
+
 var app = builder.Build();
 
+// Migration de la base de données
 using (var scope = app.Services.CreateScope())
 {
     scope.ServiceProvider.GetRequiredService<EcoKidsContext>().Database.Migrate();
@@ -27,17 +36,21 @@ using (var scope = app.Services.CreateScope())
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
 app.UseHttpsRedirection();
+app.UseStaticFiles();
 app.UseRouting();
+
 app.UseSession();
+
+// Middleware de Rahma (redirige vers le profil si pas créé) - CORRIGÉ ICI
 app.Use(async (ctx, next) =>
 {
-    if (!Path.HasExtension(ctx.Request.Path.Value))   // ignore css/js/images
+    if (!Path.HasExtension(ctx.Request.Path.Value))
     {
+        // La correction est sur cette ligne : ctx.RequestServices au lieu de ctx.Request.Services
         var joueur = ctx.RequestServices.GetRequiredService<EcoKids.Services.IJoueurService>().Obtenir();
 
         if (!joueur.ProfilCree &&
@@ -49,6 +62,7 @@ app.Use(async (ctx, next) =>
     }
     await next();
 });
+
 app.UseAuthorization();
 
 app.MapStaticAssets();

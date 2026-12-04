@@ -8,13 +8,13 @@
 <div class="ek-card">
     @if (Model.EstCreation)
     {
-        <div class="ek-hero-mascot" aria-hidden="true">🌍</div>
-        <h2 class="ek-title">Bienvenue sur EcoKids !</h2>
-        <p class="ek-subtitle">Crée ton profil de petit écologiste.</p>
+    <div class="ek-hero-mascot" aria-hidden="true">🌍</div>
+    <h2 class="ek-title">Bienvenue sur EcoKids !</h2>
+    <p class="ek-subtitle">Crée ton profil de petit écologiste.</p>
     }
     else
     {
-        <h2 class="ek-title">Mon profil ✏️</h2>
+    <h2 class="ek-title">Mon profil ✏️</h2>
     }
 
     <form asp-action="Index" method="post" class="text-start mt-3">
@@ -35,10 +35,10 @@
             <div class="ek-avatars">
                 @foreach (var a in ProfilViewModel.Avatars)
                 {
-                    <div>
-                        <input class="ek-radio" type="radio" name="Avatar" id="av_@a" value="@a" checked="@(a == Model.Avatar)" />
-                        <label class="ek-avatar-choice" for="av_@a">@a</label>
-                    </div>
+                <div>
+                    <input class="ek-radio" type="radio" name="Avatar" id="av_@a" value="@a" checked="@(a == Model.Avatar)" />
+                    <label class="ek-avatar-choice" for="av_@a">@a</label>
+                </div>
                 }
             </div>
             <span asp-validation-for="Avatar" class="text-danger"></span>
@@ -53,10 +53,10 @@
 
     @if (!Model.EstCreation)
     {
-        <hr class="my-4" />
-        <form asp-action="Recommencer" method="post" class="text-center"
-              onsubmit="return confirm('Tu vas perdre tous tes points, missions et badges. Continuer ?');">
-            <button type="submit" class="btn btn-outline-danger rounded-pill">🔄 Recommencer à zéro</button>
-        </form>
+    <hr class="my-4" />
+    <form asp-action="Recommencer" method="post" class="text-center"
+          onsubmit="return confirm('Tu vas perdre tous tes points, missions et badges. Continuer ?');">
+        <button type="submit" class="btn btn-outline-danger rounded-pill">🔄 Recommencer à zéro</button>
+    </form>
     }
 </div>
