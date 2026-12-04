@@ -1,0 +1,7 @@
+@inject EcoKids.Services.IJoueurService JoueurService
+@{
+    var joueur = JoueurService.Obtenir();
+}
+<span class="ek-player" title="Encore @(100 - joueur.PointsDansNiveau) points pour le niveau suivant">
+    ⭐ @joueur.Points pts · Niveau @joueur.Niveau
+</span>
