@@ -1,3 +1,4 @@
+using EcoKids.Helpers;
 using EcoKids.Models;
 using EcoKids.Services;
 using Microsoft.AspNetCore.Mvc;
@@ -6,6 +7,9 @@ namespace EcoKids.Controllers;
 
 public class TriController : Controller
 {
+    private const string CleResultat = "tri_resultat";
+    private const string CleMissions = "tri_missions";
+
     private readonly ITriService _triService;
     private readonly IJoueurService _joueurService;
     private readonly IMissionService _missionService;
@@ -23,13 +27,29 @@ public class TriController : Controller
     public IActionResult Trier(int dechetId, CategorieDechet choix)
     {
         var resultat = _triService.Trier(dechetId, choix);
+        _joueurService.AjouterPoints(resultat.PointsGagnes);
 
+        var missions = new List<Mission>();
         if (resultat.EstCorrect)
-        {
-            _joueurService.AjouterPoints(resultat.PointsGagnes);
-            ViewBag.MissionsAccomplies = _missionService.EnregistrerEvenement(TypeEvenement.TriReussi);
-        }
+            missions = _missionService.EnregistrerEvenement(TypeEvenement.TriReussi);
 
-        return View("Resultat", resultat);
+        HttpContext.Session.SetJson(CleResultat, resultat);
+        HttpContext.Session.SetJson(CleMissions, missions);
+
+        return RedirectToAction(nameof(Resultat));   // <- le "Redirect" du PRG
+    }
+
+    [HttpGet]
+    public IActionResult Resultat()
+    {
+        var resultat = HttpContext.Session.GetJson<ResultatTri>(CleResultat);
+        if (resultat is null)
+            return RedirectToAction(nameof(Index));   // accès direct sans avoir joué
+
+        // Les missions accomplies ne sont annoncées qu'une fois : on les retire après lecture
+        ViewBag.MissionsAccomplies = HttpContext.Session.GetJson<List<Mission>>(CleMissions) ?? new List<Mission>();
+        HttpContext.Session.Remove(CleMissions);
+
+        return View(resultat);
     }
 }
