@@ -12,6 +12,7 @@ builder.Services.AddSingleton<EcoKids.Services.IQuizService, EcoKids.Services.Qu
 builder.Services.AddScoped<EcoKids.Services.IJoueurService, EcoKids.Services.JoueurService>();
 builder.Services.AddScoped<EcoKids.Services.IMissionService, EcoKids.Services.MissionService>();
 builder.Services.AddScoped<EcoKids.Services.IBadgeService, EcoKids.Services.BadgeService>();
+builder.Services.AddScoped<EcoKids.Services.IParentService, EcoKids.Services.ParentService>();
 
 // TON SERVICE AJOUTÉ ICI
 builder.Services.AddSingleton<EcoKids.Services.IConseilService, EcoKids.Services.ConseilService>();

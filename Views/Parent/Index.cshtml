@@ -1,0 +1,70 @@
+@using EcoKids.Models
+@model SuiviViewModel
+
+@{
+    ViewData["Title"] = "Suivi parent";
+    var j = Model.Joueur;
+    var missionsFaites = Model.Missions.Count(m => m.EstAccomplie);
+    var badgesDebloques = Model.Badges.Count(b => b.EstDebloque);
+}
+
+<div class="ek-card">
+    <h2 class="ek-title">👨‍👩‍👧 Suivi parent</h2>
+
+    <div class="ek-child">
+        <div class="ek-child-avatar">@j.Avatar</div>
+        <div class="text-start">
+            <h3 class="mb-0">@j.Nom</h3>
+            <span class="text-muted">@j.Age ans · Niveau @j.Niveau</span>
+        </div>
+    </div>
+
+    <div class="ek-stats mt-3">
+        <div class="ek-stat"><span>⭐</span><strong>@j.Points</strong>points</div>
+        <div class="ek-stat"><span>♻️</span><strong>@Model.Total(TypeEvenement.TriReussi)</strong>déchets triés</div>
+        <div class="ek-stat"><span>🧠</span><strong>@Model.Total(TypeEvenement.QuizTermine)</strong>quiz terminés</div>
+        <div class="ek-stat"><span>🎯</span><strong>@missionsFaites / @Model.Missions.Count</strong>missions</div>
+        <div class="ek-stat"><span>🏅</span><strong>@badgesDebloques / @Model.Badges.Count</strong>badges</div>
+    </div>
+
+    <h4 class="mt-4">Détail des missions</h4>
+    <div class="table-responsive text-start">
+        <table class="table align-middle">
+            <thead>
+                <tr><th>Mission</th><th style="width:40%">Progression</th><th>État</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var m in Model.Missions)
+                {
+                    <tr>
+                        <td>@m.Mission.Emoji <strong>@m.Mission.Titre</strong><br /><small class="text-muted">@m.Mission.Description</small></td>
+                        <td>
+                            <div class="progress" role="progressbar" aria-valuenow="@m.Pourcentage" aria-valuemin="0" aria-valuemax="100">
+                                <div class="progress-bar bg-success" style="width: @m.Pourcentage%"></div>
+                            </div>
+                            <small>@m.Valeur / @m.Mission.Objectif</small>
+                        </td>
+                        <td>@(m.EstAccomplie ? "✅ Accomplie" : "⏳ En cours")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <h4 class="mt-4">Badges</h4>
+    <p class="text-start">
+        @foreach (var b in Model.Badges)
+        {
+            <span class="ek-chip @(b.EstDebloque ? "bin-verre" : "bin-metal")" title="@b.Badge.Description">
+                @(b.EstDebloque ? b.Badge.Emoji : "🔒") @b.Badge.Nom
+            </span>
+        }
+    </p>
+
+    <div class="d-flex justify-content-center gap-2 mt-4">
+        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-success rounded-pill">⬅️ Retour au jeu</a>
+        <form asp-action="Quitter" method="post">
+            <button type="submit" class="btn btn-success rounded-pill">🔒 Verrouiller</button>
+        </form>
+    </div>
+</div>
