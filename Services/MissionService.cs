@@ -7,11 +7,13 @@ public interface IMissionService
 {
     List<MissionAvecProgression> ObtenirMissions();
     List<Mission> EnregistrerEvenement(TypeEvenement type, int quantite = 1);
+    Dictionary<TypeEvenement, int> ObtenirTotaux();
 }
 
 public class MissionService : IMissionService
 {
     private const string CleSession = "missions";
+    private const string CleTotaux = "totaux";
     private readonly IHttpContextAccessor _http;
     private readonly IJoueurService _joueurService;
 
@@ -65,6 +67,9 @@ public class MissionService : IMissionService
     {
         var accomplies = new List<Mission>();
         if (quantite <= 0) return accomplies;
+        var totaux = ObtenirTotaux();
+        totaux[type] = totaux.GetValueOrDefault(type) + quantite;
+        Session.SetString(CleTotaux, JsonSerializer.Serialize(totaux));
 
         var progressions = Charger();
 
@@ -98,6 +103,13 @@ public class MissionService : IMissionService
         return json is null
             ? new Dictionary<int, ProgressionMission>()
             : JsonSerializer.Deserialize<Dictionary<int, ProgressionMission>>(json) ?? new();
+    }
+    public Dictionary<TypeEvenement, int> ObtenirTotaux()
+    {
+        var json = Session.GetString(CleTotaux);
+        return json is null
+            ? new Dictionary<TypeEvenement, int>()
+            : JsonSerializer.Deserialize<Dictionary<TypeEvenement, int>>(json) ?? new();
     }
 
     private void Sauvegarder(Dictionary<int, ProgressionMission> progressions) =>

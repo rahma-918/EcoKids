@@ -11,7 +11,7 @@ builder.Services.AddDistributedMemoryCache();
 builder.Services.AddSession();
 builder.Services.AddScoped<EcoKids.Services.IJoueurService, EcoKids.Services.JoueurService>();
 builder.Services.AddScoped<EcoKids.Services.IMissionService, EcoKids.Services.MissionService>();
-
+builder.Services.AddScoped<EcoKids.Services.IBadgeService, EcoKids.Services.BadgeService>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
