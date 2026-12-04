@@ -1,0 +1,45 @@
+@using EcoKids.Models
+@model CodeParentViewModel
+
+@{
+    ViewData["Title"] = "Espace parent";
+}
+
+<div class="ek-card">
+    <div class="ek-hero-mascot" aria-hidden="true">🔐</div>
+    <h2 class="ek-title">Espace parent</h2>
+
+    @if (Model.EstCreation)
+    {
+        <p class="ek-subtitle">Crée un code à 4 chiffres pour protéger cet espace. Garde-le pour toi !</p>
+    }
+    else
+    {
+        <p class="ek-subtitle">Saisis ton code pour voir la progression de ton enfant.</p>
+    }
+
+    <form asp-action="Acces" method="post" class="mt-3">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+
+        <div class="mb-3">
+            <label asp-for="Code" class="form-label fw-bold">@(Model.EstCreation ? "Nouveau code" : "Code parent")</label>
+            <input asp-for="Code" type="password" inputmode="numeric" maxlength="4" pattern="\d{4}"
+                   autocomplete="off" class="form-control ek-pin" />
+            <span asp-validation-for="Code" class="text-danger"></span>
+        </div>
+
+        @if (Model.EstCreation)
+        {
+            <div class="mb-3">
+                <label asp-for="Confirmation" class="form-label fw-bold">Confirme le code</label>
+                <input asp-for="Confirmation" type="password" inputmode="numeric" maxlength="4" pattern="\d{4}"
+                       autocomplete="off" class="form-control ek-pin" />
+                <span asp-validation-for="Confirmation" class="text-danger"></span>
+            </div>
+        }
+
+        <button type="submit" class="btn btn-success btn-lg rounded-pill px-5">
+            @(Model.EstCreation ? "Créer le code 🔒" : "Entrer 🔓")
+        </button>
+    </form>
+</div>

@@ -644,3 +644,31 @@ a.ek-player {
     outline: 4px solid #212529;
     outline-offset: 2px;
 }
+/* Espace parent */
+.ek-pin {
+    max-width: 12rem;
+    margin: 0 auto;
+    text-align: center;
+    font-size: 2rem;
+    letter-spacing: .6rem;
+    border-radius: 1rem;
+}
+
+.ek-child {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: .5rem;
+}
+
+.ek-child-avatar {
+    width: 4.5rem;
+    height: 4.5rem;
+    font-size: 2.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #c8e6c9;
+    border-radius: 50%;
+}

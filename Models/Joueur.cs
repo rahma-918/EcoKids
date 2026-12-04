@@ -8,6 +8,7 @@ public class Joueur
     public string Avatar { get; set; } = "🐢";      // <- nouveau
     public bool ProfilCree { get; set; }
     public int Points { get; set; }
+    public string? CodeParent { get; set; }
 
     // Propriétés calculées : sans `set`, EF Core ne les enregistre pas
     public int Niveau => Points / 100 + 1;
