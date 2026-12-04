@@ -47,13 +47,15 @@ body {
 
 /* Les poubelles */
 .ek-bins {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 1rem;
     margin-top: 1.5rem;
 }
 
 .ek-bin {
+    flex: 0 0 150px;
     border: 0;
     border-radius: 1.25rem;
     padding: 1.2rem .5rem;
