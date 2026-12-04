@@ -18,6 +18,7 @@
     <link rel="stylesheet" href="~/EcoKids.styles.css" asp-append-version="true" />
 </head>
 <body>
+    <!-- Le nouveau design de Rahma pour le haut -->
     <header class="ek-topbar">
         <a class="ek-logo" asp-controller="Home" asp-action="Index">🌍 EcoKids</a>
         <partial name="_JoueurBarre" />
@@ -27,12 +28,16 @@
         @RenderBody()
     </main>
 
+    <!-- Le nouveau menu en bas de Rahma, avec vos liens ajoutés -->
     <nav class="ek-tabbar" aria-label="Navigation principale">
         <a class="ek-tab @Active("Home")" asp-controller="Home" asp-action="Index"><span class="ek-tab-ico">🏠</span><span>Accueil</span></a>
         <a class="ek-tab @Active("Tri")" asp-controller="Tri" asp-action="Index"><span class="ek-tab-ico">♻️</span><span>Trier</span></a>
         <a class="ek-tab @Active("Quiz")" asp-controller="Quiz" asp-action="Index"><span class="ek-tab-ico">🧠</span><span>Quiz</span></a>
         <a class="ek-tab @Active("Missions")" asp-controller="Missions" asp-action="Index"><span class="ek-tab-ico">🎯</span><span>Missions</span></a>
-        <a class="ek-tab @Active("Suivi")" asp-controller="Suivi" asp-action="Index"><span class="ek-tab-ico">📊</span><span>Suivi</span></a>
+
+        <!-- VOS LIENS AJOUTÉS ICI -->
+        <a class="ek-tab @Active("Conseil")" asp-controller="Conseil" asp-action="Index"><span class="ek-tab-ico">🌱</span><span>Conseils</span></a>
+        <a class="ek-tab @Active("Profil")" asp-controller="Profil" asp-action="Index"><span class="ek-tab-ico">👤</span><span>Profil</span></a>
     </nav>
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>

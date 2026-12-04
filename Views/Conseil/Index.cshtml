@@ -1,0 +1,24 @@
+﻿@model EcoKids.Models.Conseil
+
+<div class="container text-center mt-5" style="font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif;">
+    
+    <h1 class="mb-4" style="color: #2e7d32; font-weight: bold; text-shadow: 2px 2px 4px rgba(0,0,0,0.1);">
+        Le Conseil du Jour 🌍
+    </h1>
+
+    <div class="card shadow-lg mx-auto" style="max-width: 600px; border-radius: 30px; border: 4px dashed #8bc34a; background-color: #f1f8e9;">
+        <div class="card-body p-5">
+            <div style="font-size: 6rem; line-height: 1;" class="mb-3">@Model.Emoji</div>
+            
+            <h3 class="mt-3 mb-4" style="color: #333; font-weight: bold;">@Model.Texte</h3>
+            
+            <span class="badge rounded-pill bg-success fs-5 px-4 py-2 shadow-sm">Thème : @Model.Theme</span>
+        </div>
+    </div>
+
+    <div class="mt-5 mb-5">
+        <a asp-action="Index" class="btn btn-warning btn-lg rounded-pill px-5" style="font-weight: bold; box-shadow: 0 6px 0 #e65100; font-size: 1.3rem;">
+            🔄 Un autre conseil !
+        </a>
+    </div>
+</div>
