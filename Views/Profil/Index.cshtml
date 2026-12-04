@@ -1,14 +1,62 @@
-﻿@model EcoKids.Models.Joueur
+@using EcoKids.Models
+@model ProfilViewModel
 
-<div class="container text-center mt-5">
-    <h2>Bienvenue sur EcoKids ! 🌍</h2>
-    <p class="fs-5">Quel est ton nom d'écologiste ?</p>
+@{
+    ViewData["Title"] = Model.EstCreation ? "Crée ton profil" : "Mon profil";
+}
 
-    <form asp-action="Enregistrer" method="post" class="mt-4">
+<div class="ek-card">
+    @if (Model.EstCreation)
+    {
+    <div class="ek-hero-mascot" aria-hidden="true">🌍</div>
+    <h2 class="ek-title">Bienvenue sur EcoKids !</h2>
+    <p class="ek-subtitle">Crée ton profil de petit écologiste.</p>
+    }
+    else
+    {
+    <h2 class="ek-title">Mon profil ✏️</h2>
+    }
+
+    <form asp-action="Index" method="post" class="text-start mt-3">
         <div class="mb-3">
-            <!-- C'EST ICI QUE CA BLOQUAIT : on utilise "Nom" et non plus "Prenom" -->
-            <input asp-for="Nom" class="form-control form-control-lg text-center" placeholder="Ton nom..." required />
+            <label asp-for="Nom" class="form-label fw-bold">Ton prénom</label>
+            <input asp-for="Nom" class="form-control form-control-lg rounded-pill" maxlength="20" autocomplete="off" />
+            <span asp-validation-for="Nom" class="text-danger"></span>
         </div>
-        <button type="submit" class="btn btn-success btn-lg px-5 rounded-pill">C'est parti ! 🚀</button>
+
+        <div class="mb-3">
+            <label asp-for="Age" class="form-label fw-bold">Ton âge</label>
+            <input asp-for="Age" type="number" min="4" max="14" class="form-control form-control-lg rounded-pill" />
+            <span asp-validation-for="Age" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <span class="form-label fw-bold d-block">Choisis ton avatar</span>
+            <div class="ek-avatars">
+                @foreach (var a in ProfilViewModel.Avatars)
+                {
+                <div>
+                    <input class="ek-radio" type="radio" name="Avatar" id="av_@a" value="@a" checked="@(a == Model.Avatar)" />
+                    <label class="ek-avatar-choice" for="av_@a">@a</label>
+                </div>
+                }
+            </div>
+            <span asp-validation-for="Avatar" class="text-danger"></span>
+        </div>
+
+        <div class="text-center">
+            <button type="submit" class="btn btn-success btn-lg rounded-pill px-5">
+                @(Model.EstCreation ? "C'est parti ! 🚀" : "Enregistrer ✅")
+            </button>
+        </div>
     </form>
+
+    @if (!Model.EstCreation)
+    {
+    <hr class="my-4" />
+    <form asp-action="Recommencer" method="post" class="text-center"
+          onsubmit="return confirm('Tu vas perdre tous tes points, missions et badges. Continuer ?');">
+        <button type="submit" class="btn btn-outline-danger rounded-pill">🔄 Recommencer à zéro</button>
+    </form>
+    }
 </div>

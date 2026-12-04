@@ -1,4 +1,4 @@
-using System.Text.Json;
+using EcoKids.Data;
 using EcoKids.Models;
 
 namespace EcoKids.Services;
@@ -12,9 +12,7 @@ public interface IMissionService
 
 public class MissionService : IMissionService
 {
-    private const string CleSession = "missions";
-    private const string CleTotaux = "totaux";
-    private readonly IHttpContextAccessor _http;
+    private readonly EcoKidsContext _db;
     private readonly IJoueurService _joueurService;
 
     private static readonly List<Mission> Catalogue = new()
@@ -40,17 +38,19 @@ public class MissionService : IMissionService
                 Type = TypeEvenement.BonneReponseQuiz, Objectif = 10, RecompensePoints = 30 },
     };
 
-    public MissionService(IHttpContextAccessor http, IJoueurService joueurService)
+    public MissionService(EcoKidsContext db, IJoueurService joueurService)
     {
-        _http = http;
+        _db = db;
         _joueurService = joueurService;
     }
 
-    private ISession Session => _http.HttpContext!.Session;
-
     public List<MissionAvecProgression> ObtenirMissions()
     {
-        var progressions = Charger();
+        var joueurId = _joueurService.Obtenir().Id;
+        var progressions = _db.Progressions
+            .Where(p => p.JoueurId == joueurId)
+            .ToDictionary(p => p.MissionId);
+
         return Catalogue.Select(m =>
         {
             progressions.TryGetValue(m.Id, out var p);
@@ -67,17 +67,29 @@ public class MissionService : IMissionService
     {
         var accomplies = new List<Mission>();
         if (quantite <= 0) return accomplies;
-        var totaux = ObtenirTotaux();
-        totaux[type] = totaux.GetValueOrDefault(type) + quantite;
-        Session.SetString(CleTotaux, JsonSerializer.Serialize(totaux));
 
-        var progressions = Charger();
+        var joueurId = _joueurService.Obtenir().Id;
+
+        // 1) Statistiques
+        var total = _db.Totaux.Find(joueurId, type);
+        if (total is null)
+        {
+            total = new TotalEvenement { JoueurId = joueurId, Type = type };
+            _db.Totaux.Add(total);
+        }
+        total.Valeur += quantite;
+
+        // 2) Progression des missions concernées
+        var progressions = _db.Progressions
+            .Where(p => p.JoueurId == joueurId)
+            .ToDictionary(p => p.MissionId);
 
         foreach (var mission in Catalogue.Where(m => m.Type == type))
         {
             if (!progressions.TryGetValue(mission.Id, out var p))
             {
-                p = new ProgressionMission { MissionId = mission.Id };
+                p = new ProgressionMission { JoueurId = joueurId, MissionId = mission.Id };
+                _db.Progressions.Add(p);
                 progressions[mission.Id] = p;
             }
 
@@ -93,25 +105,15 @@ public class MissionService : IMissionService
             }
         }
 
-        Sauvegarder(progressions);
+        _db.SaveChanges();
         return accomplies;
     }
 
-    private Dictionary<int, ProgressionMission> Charger()
-    {
-        var json = Session.GetString(CleSession);
-        return json is null
-            ? new Dictionary<int, ProgressionMission>()
-            : JsonSerializer.Deserialize<Dictionary<int, ProgressionMission>>(json) ?? new();
-    }
     public Dictionary<TypeEvenement, int> ObtenirTotaux()
     {
-        var json = Session.GetString(CleTotaux);
-        return json is null
-            ? new Dictionary<TypeEvenement, int>()
-            : JsonSerializer.Deserialize<Dictionary<TypeEvenement, int>>(json) ?? new();
+        var joueurId = _joueurService.Obtenir().Id;
+        return _db.Totaux
+            .Where(t => t.JoueurId == joueurId)
+            .ToDictionary(t => t.Type, t => t.Valeur);
     }
-
-    private void Sauvegarder(Dictionary<int, ProgressionMission> progressions) =>
-        Session.SetString(CleSession, JsonSerializer.Serialize(progressions));
 }

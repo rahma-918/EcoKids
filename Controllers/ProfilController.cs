@@ -1,34 +1,49 @@
 using EcoKids.Models;
+using EcoKids.Services;
 using Microsoft.AspNetCore.Mvc;
 
 namespace EcoKids.Controllers;
 
 public class ProfilController : Controller
 {
-    // Page pour afficher le formulaire
+    private readonly IJoueurService _joueurService;
+
+    public ProfilController(IJoueurService joueurService) => _joueurService = joueurService;
+
+    [HttpGet]
     public IActionResult Index()
     {
-        // On utilise "NomJoueur" et la propriété "Nom"
-        var nom = HttpContext.Session.GetString("NomJoueur");
-        var joueur = new Joueur { Nom = nom ?? "Petit écologiste" };
-        return View(joueur);
+        var j = _joueurService.Obtenir();
+        return View(new ProfilViewModel
+        {
+            Nom = j.ProfilCree ? j.Nom : "",
+            Age = j.Age,
+            Avatar = j.Avatar,
+            EstCreation = !j.ProfilCree
+        });
     }
 
-    // Action quand on valide le formulaire
     [HttpPost]
-    public IActionResult Enregistrer(Joueur joueur)
+    [ValidateAntiForgeryToken]
+    public IActionResult Index(ProfilViewModel vm)
     {
-        if (!string.IsNullOrWhiteSpace(joueur.Nom))
-        {
-            // On sauvegarde le nom dans la session
-            HttpContext.Session.SetString("NomJoueur", joueur.Nom);
+        vm.EstCreation = !_joueurService.Obtenir().ProfilCree;
 
-            // On initialise les points à 0 s'ils n'existent pas
-            if (HttpContext.Session.GetInt32("PointsJoueur") == null)
-            {
-                HttpContext.Session.SetInt32("PointsJoueur", 0);
-            }
-        }
+        if (!ProfilViewModel.Avatars.Contains(vm.Avatar))
+            ModelState.AddModelError(nameof(vm.Avatar), "Choisis un avatar !");
+
+        if (!ModelState.IsValid)
+            return View(vm);
+
+        _joueurService.MettreAJourProfil(vm.Nom.Trim(), vm.Age, vm.Avatar);
+        return RedirectToAction("Index", "Home");
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult Recommencer()
+    {
+        _joueurService.Reinitialiser();
         return RedirectToAction("Index", "Home");
     }
 }
