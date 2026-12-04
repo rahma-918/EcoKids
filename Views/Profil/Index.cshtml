@@ -1,0 +1,14 @@
+﻿@model EcoKids.Models.Joueur
+
+<div class="container text-center mt-5">
+    <h2>Bienvenue sur EcoKids ! 🌍</h2>
+    <p class="fs-5">Quel est ton nom d'écologiste ?</p>
+
+    <form asp-action="Enregistrer" method="post" class="mt-4">
+        <div class="mb-3">
+            <!-- C'EST ICI QUE CA BLOQUAIT : on utilise "Nom" et non plus "Prenom" -->
+            <input asp-for="Nom" class="form-control form-control-lg text-center" placeholder="Ton nom..." required />
+        </div>
+        <button type="submit" class="btn btn-success btn-lg px-5 rounded-pill">C'est parti ! 🚀</button>
+    </form>
+</div>

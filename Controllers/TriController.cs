@@ -7,8 +7,9 @@ namespace EcoKids.Controllers;
 public class TriController : Controller
 {
     private readonly ITriService _triService;
-    private readonly IJoueurService _joueurService;
+    private readonly IJoueurService _joueurService; // On ajoute le service de Rahma
 
+    // On injecte les deux services
     public TriController(ITriService triService, IJoueurService joueurService)
     {
         _triService = triService;
@@ -21,7 +22,13 @@ public class TriController : Controller
     public IActionResult Trier(int dechetId, CategorieDechet choix)
     {
         var resultat = _triService.Trier(dechetId, choix);
-        _joueurService.AjouterPoints(resultat.PointsGagnes);
+
+        // On envoie les points au service de Rahma si c'est correct
+        if (resultat.EstCorrect)
+        {
+            _joueurService.AjouterPoints(resultat.PointsGagnes);
+        }
+
         return View("Resultat", resultat);
     }
 }

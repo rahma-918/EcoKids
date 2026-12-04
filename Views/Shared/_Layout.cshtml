@@ -29,13 +29,22 @@
                         </li>
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-controller="Tri" asp-action="Index">Trier les déchets</a>
-                       </li>
-                       <li class="nav-item">
+                        </li>
+                        <li class="nav-item">
                             <a class="nav-link text-dark" asp-controller="Quiz" asp-action="Index">🧠 Quiz</a>
-                       </li>
-                       <li class="nav-item ms-auto d-flex align-items-center">
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-controller="Profil" asp-action="Index">Mon Profil 👤</a>
+                        </li>
+
+                        <!-- AJOUT ICI : Le lien vers les conseils -->
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-controller="Conseil" asp-action="Index">Conseils 🌱</a>
+                        </li>
+
+                        <li class="nav-item ms-auto d-flex align-items-center">
                             <partial name="_JoueurBarre" />
-                       </li>
+                        </li>
                     </ul>
                 </div>
             </div>
