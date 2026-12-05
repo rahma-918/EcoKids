@@ -36,16 +36,16 @@
             <tbody>
                 @foreach (var m in Model.Missions)
                 {
-                    <tr>
-                        <td>@m.Mission.Emoji <strong>@m.Mission.Titre</strong><br /><small class="text-muted">@m.Mission.Description</small></td>
-                        <td>
-                            <div class="progress" role="progressbar" aria-valuenow="@m.Pourcentage" aria-valuemin="0" aria-valuemax="100">
-                                <div class="progress-bar bg-success" style="width: @m.Pourcentage%"></div>
-                            </div>
-                            <small>@m.Valeur / @m.Mission.Objectif</small>
-                        </td>
-                        <td>@(m.EstAccomplie ? "✅ Accomplie" : "⏳ En cours")</td>
-                    </tr>
+                <tr>
+                    <td>@m.Mission.Emoji <strong>@m.Mission.Titre</strong><br /><small class="text-muted">@m.Mission.Description</small></td>
+                    <td>
+                        <div class="progress" role="progressbar" aria-valuenow="@m.Pourcentage" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar bg-success" style="width: @m.Pourcentage%"></div>
+                        </div>
+                        <small>@m.Valeur / @m.Mission.Objectif</small>
+                    </td>
+                    <td>@(m.EstAccomplie ? "✅ Accomplie" : "⏳ En cours")</td>
+                </tr>
                 }
             </tbody>
         </table>
@@ -55,11 +55,64 @@
     <p class="text-start">
         @foreach (var b in Model.Badges)
         {
-            <span class="ek-chip @(b.EstDebloque ? "bin-verre" : "bin-metal")" title="@b.Badge.Description">
-                @(b.EstDebloque ? b.Badge.Emoji : "🔒") @b.Badge.Nom
-            </span>
+        <span class="ek-chip @(b.EstDebloque ? "bin-verre" : "bin-metal")" title="@b.Badge.Description">
+            @(b.EstDebloque ? b.Badge.Emoji : "🔒") @b.Badge.Nom
+        </span>
         }
     </p>
+
+    <!-- ===================================================== -->
+    <!-- DÉBUT DU BLOC JOURNAL D'ACTIVITÉ                      -->
+    <!-- ===================================================== -->
+    @inject EcoKids.Services.IActiviteService ActiviteService
+    @{
+        var journal = ActiviteService.ObtenirJournal(j.Id);
+        var tauxTri = ActiviteService.ObtenirTauxReussite(j.Id, "Tri");
+        var tauxQuiz = ActiviteService.ObtenirTauxReussite(j.Id, "Quiz");
+    }
+
+    <h4 class="mt-4">Taux de réussite</h4>
+    <div class="d-flex gap-3 mb-3">
+        <div class="badge bg-success fs-6 p-2">Tri : @tauxTri %</div>
+        <div class="badge bg-primary fs-6 p-2">Quiz : @tauxQuiz %</div>
+    </div>
+
+    <h4 class="mt-4">Journal d'activité (20 dernières actions)</h4>
+    <div class="table-responsive text-start" style="max-height: 300px; overflow-y: auto;">
+        <table class="table table-sm align-middle">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Activité</th>
+                    <th>Détails</th>
+                    <th>Résultat</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (journal != null && journal.Any())
+                {
+                @foreach (var a in journal)
+                    {
+                <tr>
+                    <td><small>@a.Date.ToString("dd/MM HH:mm")</small></td>
+                    <td>@a.Type</td>
+                    <td>@a.Details</td>
+                    <td>@(a.Reussie ? "✅ Réussi" : "❌ Échoué")</td>
+                </tr>
+                    }
+                }
+                else
+                {
+                <tr>
+                    <td colspan="4" class="text-muted text-center">Aucune activité enregistrée pour le moment.</td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <!-- ===================================================== -->
+    <!-- FIN DU BLOC JOURNAL D'ACTIVITÉ                        -->
+    <!-- ===================================================== -->
 
     <div class="d-flex justify-content-center gap-2 mt-4">
         <a asp-controller="Home" asp-action="Index" class="btn btn-outline-success rounded-pill">⬅️ Retour au jeu</a>

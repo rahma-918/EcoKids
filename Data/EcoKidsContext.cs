@@ -11,6 +11,9 @@ public class EcoKidsContext : DbContext
     public DbSet<ProgressionMission> Progressions => Set<ProgressionMission>();
     public DbSet<TotalEvenement> Totaux => Set<TotalEvenement>();
 
+    // --- LA NOUVELLE TABLE EST ICI ---
+    public DbSet<Activite> Activites => Set<Activite>();
+
     protected override void OnModelCreating(ModelBuilder b)
     {
         b.Entity<ProgressionMission>(e =>
@@ -23,6 +26,12 @@ public class EcoKidsContext : DbContext
         {
             e.HasKey(t => new { t.JoueurId, t.Type });
             e.HasOne<Joueur>().WithMany().HasForeignKey(t => t.JoueurId).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        // --- CONFIGURATION DE LA RELATION POUR L'ACTIVITE ---
+        b.Entity<Activite>(e =>
+        {
+            e.HasOne<Joueur>().WithMany().HasForeignKey(a => a.JoueurId).OnDelete(DeleteBehavior.Cascade);
         });
     }
 }
