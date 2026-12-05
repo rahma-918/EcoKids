@@ -24,6 +24,7 @@ builder.Services.AddDbContext<EcoKidsContext>(o => o.UseSqlite("Data Source=ecok
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddDistributedMemoryCache();
 builder.Services.AddSession();
+builder.Services.AddScoped<EcoKids.Services.IActiviteService, EcoKids.Services.ActiviteService>();
 
 var app = builder.Build();
 

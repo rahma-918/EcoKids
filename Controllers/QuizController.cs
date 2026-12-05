@@ -14,12 +14,14 @@ public class QuizController : Controller
     private readonly IQuizService _quizService;
     private readonly IJoueurService _joueurService;
     private readonly IMissionService _missionService;
+    private readonly IActiviteService _activiteService; // TON AJOUT
 
-    public QuizController(IQuizService quizService, IJoueurService joueurService, IMissionService missionService)
+    public QuizController(IQuizService quizService, IJoueurService joueurService, IMissionService missionService, IActiviteService activiteService)
     {
         _quizService = quizService;
         _joueurService = joueurService;
         _missionService = missionService;
+        _activiteService = activiteService; // TON AJOUT
     }
 
     public IActionResult Index() => View(_quizService.TirerQuestions(NombreQuestions));
@@ -35,6 +37,10 @@ public class QuizController : Controller
         accomplies.AddRange(_missionService.EnregistrerEvenement(TypeEvenement.BonneReponseQuiz, resultat.Score));
         if (resultat.Score == resultat.Total)
             accomplies.AddRange(_missionService.EnregistrerEvenement(TypeEvenement.QuizParfait));
+
+        // --- TON AJOUT ICI : Enregistrer l'activité ---
+        bool estReussi = resultat.Score >= (resultat.Total / 2.0);
+        _activiteService.Enregistrer("Quiz", estReussi, $"Score : {resultat.Score}/{resultat.Total}");
 
         HttpContext.Session.SetJson(CleResultat, resultat);
         HttpContext.Session.SetJson(CleMissions, accomplies);
