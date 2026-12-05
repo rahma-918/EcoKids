@@ -82,4 +82,51 @@ public class ParentController : Controller
         _parent.Deconnecter();
         return RedirectToAction("Index", "Home");
     }
+    [ParentAuth]
+    [HttpGet]
+    public IActionResult Parametres() => View(new ChangerCodeViewModel());
+
+    [ParentAuth]
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult ChangerCode(ChangerCodeViewModel vm)
+    {
+        if (_parent.EstBloque())
+            ModelState.AddModelError("", "Trop d'essais. Réessaie dans une minute.");
+
+        if (vm.NouveauCode != vm.Confirmation)
+            ModelState.AddModelError(nameof(vm.Confirmation), "Les deux codes sont différents.");
+
+        if (ModelState.IsValid && !_parent.Verifier(vm.AncienCode))
+            ModelState.AddModelError(nameof(vm.AncienCode), "Ancien code incorrect.");
+
+        if (!ModelState.IsValid)
+            return View("Parametres", vm);
+
+        _parent.DefinirCode(vm.NouveauCode);
+        TempData["Succes"] = "Ton code a été changé ✅";
+        return RedirectToAction(nameof(Parametres));
+    }
+
+    [ParentAuth]
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult RemettreAZero(string code)
+    {
+        if (_parent.EstBloque())
+        {
+            TempData["Erreur"] = "Trop d'essais. Réessaie dans une minute.";
+            return RedirectToAction(nameof(Parametres));
+        }
+
+        if (string.IsNullOrWhiteSpace(code) || !_parent.Verifier(code))
+        {
+            TempData["Erreur"] = "Code incorrect : la progression n'a pas été effacée.";
+            return RedirectToAction(nameof(Parametres));
+        }
+
+        _joueurService.Reinitialiser();   // supprime le joueur et, en cascade, sa progression
+        _parent.Deconnecter();
+        return RedirectToAction("Index", "Profil");
+    }
 }
